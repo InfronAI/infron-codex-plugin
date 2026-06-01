@@ -1,0 +1,41 @@
+{
+  "name": "infron",
+  "version": "0.1.0",
+  "description": "Infron for Codex: skills for integrating Infron's OpenAI-compatible LLM APIs, media generation, search, embeddings, reranking, batch jobs, and inference provider routing.",
+  "author": {
+    "name": "Infron",
+    "url": "https://infron.ai"
+  },
+  "homepage": "https://infron.ai/docs",
+  "license": "UNLICENSED",
+  "keywords": [
+    "infron",
+    "onerouter",
+    "openai-compatible",
+    "llm",
+    "media-generation",
+    "search",
+    "embeddings",
+    "rerank"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Infron",
+    "shortDescription": "Build with Infron's unified model marketplace, routing layer, and OpenAI-compatible APIs.",
+    "longDescription": "Infron provides a unified API for LLMs, multimodal models, media generation, search agents, embeddings, reranking, and batch inference. This Codex plugin packages skills that guide Codex to use Infron's documented HTTP endpoints, OpenAI-compatible SDK setup, Bearer-token authentication, provider routing controls, and error handling. It is skills-only because Infron documentation exposes direct APIs rather than a Codex-ready MCP endpoint.",
+    "developerName": "Infron",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Skills"
+    ],
+    "websiteURL": "https://infron.ai/",
+    "privacyPolicyURL": "https://infron.ai/privacy-policy",
+    "termsOfServiceURL": "https://infron.ai/terms-of-use",
+    "defaultPrompt": [
+      "Add Infron OpenAI-compatible chat to this app.",
+      "Route this request through a cheaper Infron provider.",
+      "Generate Infron image, search, or embedding examples."
+    ],
+    "brandColor": "#111827"
+  }
+}
