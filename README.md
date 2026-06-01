@@ -43,7 +43,8 @@ plugins/
     skills/
       infron-onboard/SKILL.md
       infron-llm/SKILL.md
-      infron-media-search/SKILL.md
+      infron-media/SKILL.md
+      infron-search/SKILL.md
 ```
 
 ## Documentation Source

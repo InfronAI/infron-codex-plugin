@@ -38,7 +38,8 @@ Do not commit keys. Create keys at <https://infron.ai/dashboard/apiKeys>.
 
 - `infron-onboard`: setup, credentials, billing, errors, and security.
 - `infron-llm`: chat completions, OpenAI SDK drop-in usage, Responses API, routing, embeddings, reranking, and batch jobs.
-- `infron-media-search`: image, video, audio, search, deepsearch, extraction, and multimodal request patterns.
+- `infron-media`: image, video, audio, and generated media request patterns.
+- `infron-search`: Tavily, Jina, Firecrawl, Perplexity, Exa, Cloudsway, search, deepsearch, and extraction.
 
 ## Notes for Maintainers
 

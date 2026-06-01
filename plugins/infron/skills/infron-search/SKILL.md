@@ -1,79 +1,11 @@
 ---
-name: infron-media-search
-description: Use Infron's media generation, search, deepsearch, extract, image/video/audio generation, and multimodal input APIs. Use when the user asks for Infron image, video, audio, Tavily, Jina, Firecrawl, Perplexity, Exa, Cloudsway, or search integration code.
+name: infron-search
+description: Use Infron search, deepsearch, and extraction APIs. Use when the user asks for Tavily, Jina, Firecrawl, Perplexity, Exa, Cloudsway, web search, deepsearch, crawl, or extract integration code.
 ---
 
-# Infron Media And Search
+# Infron Search
 
-Use this skill for Infron's media APIs and search-family APIs.
-
-## Media Base
-
-Media generation uses:
-
-```text
-https://media.onerouter.pro/v1
-```
-
-Authentication is an Infron API key. Official examples show the `Authorization` header as the key value; use Bearer-token style when following the general Infron authentication guide unless a specific endpoint or SDK requires otherwise:
-
-```http
-Authorization: Bearer <token>
-Content-Type: application/json
-```
-
-## Image Generation
-
-Endpoint:
-
-```text
-POST https://media.onerouter.pro/v1/images/generations
-```
-
-Body:
-
-```json
-{
-  "model": "openai/gpt-image-2/text-to-image",
-  "prompt": "A cute baby sea otter"
-}
-```
-
-## Video Generation
-
-Endpoint:
-
-```text
-POST https://media.onerouter.pro/v1/videos/generations
-```
-
-Body:
-
-```json
-{
-  "model": "google/veo3.1/text-to-video",
-  "prompt": "A cute baby sea otter"
-}
-```
-
-Media tasks may be asynchronous. When a response returns a task ID or status URL, poll according to the response fields rather than inventing endpoint names.
-
-## Audio Generation
-
-Endpoint:
-
-```text
-POST https://media.onerouter.pro/v1/audios/generations
-```
-
-Body:
-
-```json
-{
-  "model": "openai/gpt-4o-mini-tts/text-to-audio",
-  "prompt": "A cute baby sea otter"
-}
-```
+Use this skill for Infron's search-family APIs. Image, video, and audio generation belong to the `infron-media` skill.
 
 ## Search Base
 
@@ -81,6 +13,13 @@ Search APIs use:
 
 ```text
 https://search.onerouter.pro/v1
+```
+
+Authentication is an Infron API key. Send it as a Bearer token unless a provider-specific SDK requires its own key parameter:
+
+```http
+Authorization: Bearer <token>
+Content-Type: application/json
 ```
 
 Use the user's selected provider when they specify one. If they do not, pick the narrowest fit:
@@ -105,11 +44,11 @@ Python pattern:
 ```python
 from tavily import TavilyClient
 
-tavily_client = TavilyClient(
+client = TavilyClient(
     api_key=os.environ["INFRON_API_KEY"],
     api_base_url="https://search.onerouter.pro/v1/tavily",
 )
-response = tavily_client.search("Who is Leo Messi?")
+response = client.search("Who is Leo Messi?")
 ```
 
 ## Jina
@@ -215,4 +154,4 @@ Useful fields include:
 
 - Do not use web-search APIs for facts already present in local files unless the user asks for current external information.
 - When the user needs current facts, prefer Infron search integrations only if the project is explicitly being built around Infron. Otherwise use Codex's available browsing tools according to host policy.
-- For generated media, store returned URLs or task metadata in the app's existing asset pipeline rather than hard-coding temporary links.
+- If the user asks to generate image, video, or audio assets, use `infron-media` instead.
