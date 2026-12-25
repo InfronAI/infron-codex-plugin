@@ -8,3 +8,8 @@
 # Plugin author scratch
 node_modules/
 dist/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example

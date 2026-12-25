@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "infron",
+  "version": "0.2.0",
+  "description": "Integrate Infron text, media and search APIs, choose models, configure routing and recover asynchronous jobs.",
+  "author": {
+    "name": "Infron",
+    "url": "https://infron.ai"
+  },
+  "homepage": "https://infron.ai/docs",
+  "repository": "https://github.com/InfronAI/infron-codex-plugin",
+  "license": "MIT",
+  "keywords": [
+    "infron",
+    "onerouter",
+    "openai-compatible",
+    "llm",
+    "media-generation",
+    "search",
+    "embeddings",
+    "rerank",
+    "batch"
+  ]
+}

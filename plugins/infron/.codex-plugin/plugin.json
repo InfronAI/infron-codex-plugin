@@ -1,12 +1,13 @@
 {
   "name": "infron",
-  "version": "0.1.0",
-  "description": "Infron for Codex: skills for integrating Infron's OpenAI-compatible LLM APIs, media generation, search, embeddings, reranking, batch jobs, and inference provider routing.",
+  "version": "0.2.0",
+  "description": "Integrate Infron text, media and search APIs, choose models, configure routing and recover asynchronous jobs.",
   "author": {
     "name": "Infron",
     "url": "https://infron.ai"
   },
   "homepage": "https://infron.ai/docs",
+  "repository": "https://github.com/InfronAI/infron-codex-plugin",
   "license": "MIT",
   "keywords": [
     "infron",
@@ -16,13 +17,15 @@
     "media-generation",
     "search",
     "embeddings",
-    "rerank"
+    "rerank",
+    "batch"
   ],
   "skills": "./skills/",
+  "onboardingSkill": "./skills/infron-onboard/SKILL.md",
   "interface": {
     "displayName": "Infron",
-    "shortDescription": "Build with Infron's unified model marketplace, routing layer, and OpenAI-compatible APIs.",
-    "longDescription": "Infron provides a unified API for LLMs, multimodal models, media generation, search agents, embeddings, reranking, and batch inference. This Codex plugin packages skills that guide Codex to use Infron's documented HTTP endpoints, OpenAI-compatible SDK setup, Bearer-token authentication, provider routing controls, and error handling. It is skills-only because Infron documentation exposes direct APIs rather than a Codex-ready MCP endpoint.",
+    "shortDescription": "Build with Infron text, media and search APIs.",
+    "longDescription": "Discover models, integrate language and audio APIs, route requests, track media and Batch jobs, and search or extract web pages. Four skills guide code changes and troubleshooting. Installation requires no Infron key and keeps your current model provider.",
     "developerName": "Infron",
     "category": "Developer Tools",
     "capabilities": [
@@ -32,10 +35,10 @@
     "privacyPolicyURL": "https://infron.ai/privacy-policy",
     "termsOfServiceURL": "https://infron.ai/terms-of-use",
     "defaultPrompt": [
-      "Add Infron OpenAI-compatible chat to this app.",
-      "Route this request through a cheaper Infron provider.",
-      "Generate Infron image, search, or embedding examples."
+      "Use Infron to add streaming chat to this app with mocked tests.",
+      "Resume an Infron video task by ID without submitting it again.",
+      "Use Infron to extract these pages and report partial failures."
     ],
-    "brandColor": "#111827"
+    "brandColor": "#004AB9"
   }
 }
